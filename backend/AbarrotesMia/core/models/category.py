@@ -6,3 +6,10 @@ class Category(models.Model):
 
     class Meta:
         db_table = 'categories'
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip().title()
+        super().save(*args, **kwargs)

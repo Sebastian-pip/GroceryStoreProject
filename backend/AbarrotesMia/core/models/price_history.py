@@ -9,3 +9,6 @@ class PriceHistory(models.Model):
 
     class Meta:
         db_table = 'price_history'
+
+    def __str__(self):
+        return f"{self.product}: {self.old_price} -> {self.new_price}"

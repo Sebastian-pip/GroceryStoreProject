@@ -9,8 +9,16 @@ class Product(models.Model):
     current_stock = models.IntegerField(default=0)
     min_stock = models.IntegerField(default=5)
     unit = models.CharField(max_length=30, blank=True, null=True, default='unit')
-    is_active = models.BooleanField(default=True)
+    status = models.BooleanField(default=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         db_table = 'products'
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip().title()
+        self.status = self.current_stock >= self.min_stock
+        super().save(*args, **kwargs)
