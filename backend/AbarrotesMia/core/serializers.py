@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from core.models import Category, PriceHistory, Product, StockMovements
+from core.models import Category, PriceHistory, Product, StockMovement
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -17,7 +17,7 @@ class ProductSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'name', 'category', 'category_name',
             'sale_price', 'purchase_price', 'current_stock', 'min_stock',
-            'unit', 'is_active', 'updated_at',
+            'unit', 'status', 'updated_at',
         ]
 
     def validate_sale_price(self, value):
@@ -60,7 +60,7 @@ class StockMovementSerializer(serializers.ModelSerializer):
     MOVEMENT_TYPES = ('in', 'out', 'adjustment')
 
     class Meta:
-        model = StockMovements
+        model = StockMovement
         fields = ['id', 'product', 'product_name', 'movement_type', 'quantity', 'reason', 'created_at']
 
     def validate_movement_type(self, value):
