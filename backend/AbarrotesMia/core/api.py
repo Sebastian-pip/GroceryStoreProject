@@ -5,9 +5,10 @@ from .models import (
     Product
 )
 from django.db.models import Q
-from rest_framework import viewsets, permissions, status
+from rest_framework import viewsets, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
 from .serializers import (
     CategorySerializer,
     ProductSerializer,
@@ -19,12 +20,12 @@ from decimal import Decimal, InvalidOperation
 
 class CategoryViewSet(viewsets.ModelViewSet):
     queryset = Category.objects.all()
-    permission_classes = [permissions.AllowAny]
+    permission_classes = (IsAuthenticated, )
     serializer_class = CategorySerializer
 
 class ProductViewSet(viewsets.ModelViewSet):
     queryset = Product.objects.all()
-    permission_classes = [permissions.AllowAny]
+    permission_classes = (IsAuthenticated, )
     serializer_class = ProductSerializer
     def get_queryset(self):
         qs = Product.objects.filter(status=True)
@@ -48,7 +49,7 @@ class ProductViewSet(viewsets.ModelViewSet):
         try:
             new_price = Decimal(new_price)
         except(InvalidOperation, TypeError, ValueError):
-            return Response({'error': 'sale_price debe ser Uun número válido'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'sale_price debe ser Un número válido'}, status=status.HTTP_400_BAD_REQUEST)
         if new_price < 0:
             return Response({'error': 'sale_price no puede ser negativo'}, status=status.HTTP_400_BAD_REQUEST)
         if new_price != product.sale_price:
@@ -98,7 +99,7 @@ class ProductViewSet(viewsets.ModelViewSet):
 
 class PriceHistoryViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = PriceHistory.objects.all()
-    permission_classes = [permissions.AllowAny]
+    permission_classes = (IsAuthenticated, )
     serializer_class = PriceHistorySerializer
     def get_queryset(self):
         qs = PriceHistory.objects
@@ -117,7 +118,7 @@ class PriceHistoryViewSet(viewsets.ReadOnlyModelViewSet):
 
 class StockMovementViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = StockMovement.objects.all()
-    permission_classes = [permissions.AllowAny]
+    permission_classes = (IsAuthenticated, )
     serializer_class = StockMovementSerializer
     def get_queryset(self):
         qs = StockMovement.objects
