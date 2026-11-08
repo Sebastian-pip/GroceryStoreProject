@@ -9,6 +9,7 @@ class Product(models.Model):
     current_stock = models.IntegerField(default=0)
     min_stock = models.IntegerField(default=5)
     unit = models.CharField(max_length=30, blank=True, null=True, default='unit')
+    expiration_date = models.DateField(blank=True, null=True)
     status = models.BooleanField(default=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -20,5 +21,4 @@ class Product(models.Model):
 
     def save(self, *args, **kwargs):
         self.name = self.name.strip().title()
-        self.status = self.current_stock >= self.min_stock
         super().save(*args, **kwargs)

@@ -17,7 +17,7 @@ class ProductSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'name', 'category', 'category_name',
             'sale_price', 'purchase_price', 'current_stock', 'min_stock',
-            'unit', 'status', 'updated_at',
+            'unit', 'expiration_date', 'status', 'updated_at',
         ]
 
     def validate_sale_price(self, value):
